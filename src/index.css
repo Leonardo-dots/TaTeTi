@@ -31,7 +31,7 @@ main {
   text-align: center;
 }
 
-.tres-en-raya > section{
+.board{
   width: clamp(200px, 50dvw, 600px);
   margin: auto;
   text-align: center;
@@ -40,7 +40,7 @@ main {
   aspect-ratio: 1;
 }
 
-.tres-en-raya > section > .cell{
+.cell{
   aspect-ratio: 1/1;
   cursor: pointer;
   display: flex;
@@ -52,12 +52,12 @@ main {
 }
 
 
-.tres-en-raya > section > .horizontal{
+.horizontal{
   border-top: 4px var(--board) solid;
   border-bottom: 4px var(--board) solid;
 }
 
-.tres-en-raya > section > .vertical{
+.vertical{
   border-left: 4px var(--board) solid;
   border-right: 4px var(--board) solid;
 }
