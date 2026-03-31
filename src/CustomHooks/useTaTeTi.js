@@ -17,8 +17,8 @@ const WIN_CONBINATIONS = [
     }
 
 export function useTaTeTi(){
-    const [board, setBoard] = useState(Array(9).fill(null));
-    const [turn, setTurn] = useState(TURN.X);
+    const [board, setBoard] = useState(()=> localStorage.getItem("board") ? JSON.parse(localStorage.getItem("board")) : Array(9).fill(null));
+    const [turn, setTurn] = useState(()=> localStorage.getItem("turn") ? JSON.parse(localStorage.getItem("turn")) : TURN.X);
 
     //Check Ganador
     const isWinner = (board) =>{
@@ -47,8 +47,12 @@ export function useTaTeTi(){
         if(winner || draw) return;
 
         newBoard[index] = turn
+        const newTurn = turn === TURN.X ? TURN.O : TURN.X;
         setBoard(newBoard);
-        setTurn(prev => prev === TURN.X ? TURN.O : TURN.X);
+        setTurn(newTurn);
+
+        localStorage.setItem("board", JSON.stringify(newBoard));
+        localStorage.setItem("turn", JSON.stringify(newTurn));
         
     }
 
@@ -56,6 +60,9 @@ export function useTaTeTi(){
     const resetBoard = () =>{
         setBoard(Array(9).fill(null));
         setTurn(TURN.X);
+
+        localStorage.removeItem("board");
+        localStorage.removeItem("turn");
     }
 
     return { board, turn, winner, draw,  updateBoard, resetBoard };
